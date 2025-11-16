@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background layers - progressive depth */
+  --bg-base: #0a0e1a;
+  --bg-elevated: #141824;
+  --bg-card: #1a1f2e;
+
+  /* Accent colors - warm and reassuring */
+  --accent-primary: #ff9f43;
+  --accent-safe: #26de81;
+  --accent-caution: #feca57;
+  --accent-alert: #ee5a6f;
+
+  /* Text colors */
+  --text-primary: #e4e9f2;
+  --text-secondary: #a5b4cb;
+  --text-tertiary: #6b7a94;
+
+  /* Semantic colors for safety metrics */
+  --safety-excellent: #26de81;
+  --safety-good: #a8e6cf;
+  --safety-moderate: #ffd93d;
+  --safety-poor: #ff9f43;
+  --safety-critical: #ee5a6f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffb366;
+}
+
+/* Smooth animations */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Backdrop blur support */
+@supports (backdrop-filter: blur(10px)) {
+  .backdrop-blur-custom {
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Noise texture overlay for depth */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* Glow effects */
+.glow-amber {
+  box-shadow: 0 0 20px rgba(255, 159, 67, 0.3);
+}
+
+.glow-amber-strong {
+  box-shadow: 0 0 30px rgba(255, 159, 67, 0.5);
+}
+
+/* Gradient backgrounds */
+.gradient-radial {
+  background: radial-gradient(circle at top center, rgba(255, 159, 67, 0.1) 0%, transparent 70%);
+}
+
+.gradient-night {
+  background: linear-gradient(180deg, #141824 0%, #0a0e1a 100%);
+}
